@@ -331,7 +331,7 @@ export function Footer({ onOpenPrivacy, basis = "" }) {
             {ARTIKEL_LINKS.map((l) => <a key={l.href} href={l.href}>{l.kort}</a>)}
           </div>
           <div className="footer-groep">
-            <a href={basis + "#privacyverklaring"} onClick={openPrivacy}>Privacyverklaring</a>
+            <a href="/privacyverklaring/" onClick={openPrivacy}>Privacyverklaring</a>
             <a href={mailto("Verwerkersovereenkomst")}>Verwerkersovereenkomst</a>
             <a href={"mailto:" + CONTACT_MAIL}>{CONTACT_MAIL}</a>
           </div>

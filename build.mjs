@@ -33,7 +33,7 @@ const REACT_SCRIPTS = `<script defer crossorigin="anonymous" src="https://unpkg.
 <script defer crossorigin="anonymous" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
   integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>`;
 
-function pagina({ pad, titel, ogTitel, beschrijving, type, jsonld, body, app, eiland }) {
+function pagina({ pad, titel, ogTitel, beschrijving, type, jsonld, body, app, eiland, nietIndexeren }) {
   if (beschrijving.length > 160) throw new Error(`Beschrijving van ${pad} is ${beschrijving.length} tekens (max 160)`);
   const url = SITE + pad;
   return `<!DOCTYPE html>
@@ -43,7 +43,7 @@ function pagina({ pad, titel, ogTitel, beschrijving, type, jsonld, body, app, ei
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beschrijving)}" />
-<link rel="canonical" href="${url}" />
+${nietIndexeren ? `<meta name="robots" content="noindex" />` : `<link rel="canonical" href="${url}" />`}
 <meta property="og:type" content="${type}" />
 <meta property="og:site_name" content="Poortwachtercheck" />
 <meta property="og:title" content="${esc(ogTitel)}" />
@@ -62,8 +62,7 @@ function pagina({ pad, titel, ogTitel, beschrijving, type, jsonld, body, app, ei
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="/styles.css" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<script type="application/ld+json">${ld(jsonld)}</script>
-${app || eiland ? REACT_SCRIPTS + "\n" : ""}${eiland ? `<script defer src="${eiland}"></script>\n` : ""}</head>
+${jsonld ? `<script type="application/ld+json">${ld(jsonld)}</script>\n` : ""}${app || eiland ? REACT_SCRIPTS + "\n" : ""}${eiland ? `<script defer src="${eiland}"></script>\n` : ""}</head>
 <body>
 ${app ? `<div id="root">${body}</div>\n<script defer src="/app.js"></script>` : body}
 </body>
@@ -72,6 +71,7 @@ ${app ? `<div id="root">${body}</div>\n<script defer src="/app.js"></script>` : 
 }
 
 const paginas = [];
+const datums = {}; // afwijkende lastmod per pagina; anders s.DATUM
 
 // Startpagina: vooraf gerenderd, daarna overgenomen door app.js.
 writeFileSync("index.html", pagina({
@@ -119,9 +119,37 @@ for (const a of s.ARTIKELEN) {
   paginas.push(`/${t.slug}/`);
 }
 
+// Privacyverklaring als eigen pagina: statische HTML, dezelfde tekst als de overlay.
+{
+  const p = s.PRIVACY_PAGINA;
+  mkdirSync(p.slug, { recursive: true });
+  writeFileSync(`${p.slug}/index.html`, pagina({
+    pad: `/${p.slug}/`,
+    titel: `${p.seoTitel} | Poortwachtercheck`,
+    ogTitel: p.seoTitel,
+    beschrijving: p.beschrijving,
+    type: "website",
+    jsonld: s.paginaJsonLd(p),
+    body: renderToStaticMarkup(React.createElement(s.PrivacyPagina)),
+  }));
+  paginas.push(`/${p.slug}/`);
+  datums[`/${p.slug}/`] = p.datum;
+}
+
+// Foutpagina: GitHub Pages serveert 404.html met status 404. Niet in de sitemap.
+writeFileSync("404.html", pagina({
+  pad: "/404.html",
+  titel: "Pagina niet gevonden | Poortwachtercheck",
+  ogTitel: "Pagina niet gevonden",
+  beschrijving: "Deze pagina bestaat niet. Ga naar de startpagina van Poortwachtercheck of naar een van de uitlegpagina's.",
+  type: "website",
+  body: renderToStaticMarkup(React.createElement(s.NietGevonden, { links: s.ARTIKEL_LINKS })),
+  nietIndexeren: true,
+}));
+
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${paginas.map((p) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${s.DATUM}</lastmod>\n  </url>`).join("\n")}
+${paginas.map((p) => `  <url>\n    <loc>${SITE}${p}</loc>\n    <lastmod>${datums[p] || s.DATUM}</lastmod>\n  </url>`).join("\n")}
 </urlset>
 `);
 

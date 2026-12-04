@@ -43,7 +43,7 @@ Bewerk ze dus nooit met de hand; pas `src/` of `build.mjs` aan.
 | `src/server.jsx` | Build-entry: componenten en gestructureerde data (JSON-LD) per pagina |
 | `src/artikelen.jsx` | De uitlegpagina's: tekst, bronnen en opmaak |
 | `src/landing.jsx` | De startpagina: prijsoverzicht, waarom, werkwijze, tarieven, werknemers, afspraken, vragen, contact |
-| `src/privacy.jsx` | Privacyverklaring |
+| `src/privacy.jsx` | Privacyverklaring: één tekst, als overlay op de startpagina en als eigen pagina `/privacyverklaring/`; plus de foutpagina (`404.html`) |
 | `src/merk.jsx` | Merknaam, contactadres en woordmerk |
 | `src/iconen.jsx` | De paar inline iconen |
 | `test/smoke.mjs` | Rendert de pagina en controleert de belangrijkste onderdelen |

@@ -107,5 +107,16 @@ check("startpagina linkt naar de uitlegpagina's", ARTIKEL_SLUGS.every((s) => ind
   check("voetnoten met hulp bij plan van aanpak, eerstejaarsevaluatie en week 93", d.querySelectorAll(".termijn-hulp").length >= 6);
 }
 
+// Privacyverklaring als eigen pagina, en de foutpagina
+{
+  const priv = readFileSync("privacyverklaring/index.html", "utf8");
+  check("privacypagina: eigen adres met h1 en canonical", priv.includes("<h1>Privacyverklaring</h1>") && priv.includes('<link rel="canonical" href="https://poortwachtercheck.nl/privacyverklaring/" />'));
+  check("privacypagina: zonder JavaScript leesbaar", !priv.includes("<script defer") && priv.includes("Hoe lang bewaar ik iets?"));
+  check("privacypagina staat in de sitemap", readFileSync("sitemap.xml", "utf8").includes("https://poortwachtercheck.nl/privacyverklaring/"));
+  const fout = readFileSync("404.html", "utf8");
+  check("404: noindex, geen canonical, niet in de sitemap", fout.includes('<meta name="robots" content="noindex" />') && !fout.includes('rel="canonical"') && !readFileSync("sitemap.xml", "utf8").includes("404"));
+  check("voet linkt naar de privacypagina", readFileSync("index.html", "utf8").includes('href="/privacyverklaring/"'));
+}
+
 console.log(failures === 0 ? "\nAlle checks geslaagd." : `\n${failures} check(s) gefaald.`);
 process.exit(failures === 0 ? 0 : 1);

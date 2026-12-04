@@ -5,9 +5,11 @@ import { App } from "./app.jsx";
 import { PAKKETTEN, FAQS } from "./landing.jsx";
 import { ARTIKELEN, Artikel, ARTIKEL_DATUM, ARTIKEL_BIJGEWERKT } from "./artikelen.jsx";
 import { TermijnenPagina, TERMIJNEN_PAGINA } from "./termijnen.jsx";
+import { PrivacyPagina, NietGevonden, PRIVACY_PAGINA } from "./privacy.jsx";
+import { ARTIKEL_LINKS } from "./artikel-links.js";
 import { MERK, CONTACT_MAIL, LINKEDIN, SITE } from "./merk.jsx";
 
-export { App, ARTIKELEN, Artikel, TermijnenPagina, TERMIJNEN_PAGINA };
+export { App, ARTIKELEN, Artikel, TermijnenPagina, TERMIJNEN_PAGINA, PrivacyPagina, NietGevonden, PRIVACY_PAGINA, ARTIKEL_LINKS };
 
 const DIENST = SITE + "/#dienst";
 const PERSOON = SITE + "/#chris";
@@ -97,6 +99,35 @@ export function artikelJsonLd(a) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: MERK, item: SITE + "/" },
           { "@type": "ListItem", position: 2, name: a.kort, item: url },
+        ],
+      },
+      ...dienstEnPersoon(),
+    ],
+  };
+}
+
+// Gewone pagina zonder artikelkenmerken (privacyverklaring).
+export function paginaJsonLd(p) {
+  const url = SITE + "/" + p.slug + "/";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url + "#pagina",
+        url,
+        name: p.h1,
+        description: p.beschrijving,
+        inLanguage: "nl-NL",
+        dateModified: p.datum,
+        isPartOf: { "@id": WEBSITE },
+        publisher: { "@id": DIENST },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: MERK, item: SITE + "/" },
+          { "@type": "ListItem", position: 2, name: p.kort, item: url },
         ],
       },
       ...dienstEnPersoon(),
