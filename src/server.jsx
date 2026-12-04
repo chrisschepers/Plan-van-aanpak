@@ -78,6 +78,7 @@ export function homeJsonLd() {
 
 export function artikelJsonLd(a) {
   const url = SITE + "/" + a.slug + "/";
+  const datum = a.bijgewerkt ? a.bijgewerkt.iso : ARTIKEL_DATUM;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -87,8 +88,8 @@ export function artikelJsonLd(a) {
         headline: a.h1,
         description: a.beschrijving,
         inLanguage: "nl-NL",
-        datePublished: ARTIKEL_DATUM,
-        dateModified: ARTIKEL_DATUM,
+        datePublished: datum,
+        dateModified: datum,
         mainEntityOfPage: url,
         image: SITE + "/og.png",
         author: { "@id": PERSOON },

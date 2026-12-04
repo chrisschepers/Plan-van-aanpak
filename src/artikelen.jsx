@@ -278,6 +278,114 @@ export const ARTIKELEN = [
     ),
   },
   {
+    slug: "re-integratieverslag-controleren",
+    kort: "Re-integratieverslag controleren",
+    seoTitel: "Re-integratieverslag laten controleren: wat erin moet en wat ik nakijk",
+    beschrijving: "Wat er in het re-integratieverslag moet zitten, wie welk stuk aanlevert en wat ik nakijk voordat het met de WIA-aanvraag naar UWV gaat.",
+    h1: "Re-integratieverslag laten controleren",
+    lead: "Het re-integratieverslag laat zien wat werkgever en werknemer in twee jaar hebben gedaan om de werknemer weer aan het werk te krijgen. Het gaat mee met de WIA-aanvraag, en UWV beoordeelt het. Dit moet erin zitten, en dit kijk ik na.",
+    bijgewerkt: { iso: "2026-12-04", tekst: "4 december 2026" },
+    actie: WERKGEVER_ACTIE("Re-integratieverslag controleren"),
+    tweedeActie: WERKNEMER_ACTIE,
+    bronnen: [BRON.verslag, BRON.beoordeling, BRON.eind, BRON.werkwijzer],
+    inhoud: (
+      <>
+        <h2>Wat het re-integratieverslag is</h2>
+        <p>
+          Het re-integratieverslag is geen los formulier. Het is de verzameling stukken die werkgever, werknemer en
+          bedrijfsarts tijdens het verzuim hebben gemaakt. UWV gebruikt het bij de aanvraag van een WIA-uitkering om
+          te beoordelen of er genoeg aan re-integratie is gedaan.
+        </p>
+        <p>Een compleet verslag is nodig als de werknemer 10 weken of langer ziek is.</p>
+
+        <h2>Wat erin moet zitten</h2>
+        <ul>
+          <li>De probleemanalyse van de bedrijfsarts, met eventuele bijstellingen.</li>
+          <li>Het <a href="/plan-van-aanpak/">plan van aanpak</a>, met eventuele bijstellingen.</li>
+          <li>De <a href="/eerstejaarsevaluatie/">eerstejaarsevaluatie</a>.</li>
+          <li>Het actueel oordeel van de bedrijfsarts of arbodienst.</li>
+          <li>De <a href="/eindevaluatie/">eindevaluatie</a>.</li>
+        </ul>
+        <p>
+          Daarnaast hoort de medische informatie bij het verslag. Dat is een formulier dat de bedrijfsarts samen met
+          de werknemer invult.
+        </p>
+        <p>
+          Is er geen plan van aanpak gemaakt omdat de werknemer niet kon werken, dan zijn de probleemanalyse, het
+          actueel oordeel en de medische informatie genoeg.
+        </p>
+
+        <h2>Wie wat aanlevert</h2>
+        <ul>
+          <li><strong>De werkgever</strong> geeft de werknemer een kopie van alle documenten.</li>
+          <li><strong>De bedrijfsarts of arbodienst</strong> maakt het actueel oordeel en vult de medische informatie samen met de werknemer in.</li>
+          <li><strong>De werknemer</strong> zorgt dat UWV het complete verslag krijgt. Hij stuurt de stukken mee met de WIA-aanvraag.</li>
+        </ul>
+        <p>
+          Spreken werkgever en werknemer dat af, dan kan de werkgever de stukken uploaden in het werkgeversportaal.
+          Dat geldt niet voor de medische informatie. Die stuurt de werknemer altijd zelf, en de werkgever mag haar
+          alleen inzien als de werknemer dat goed vindt.
+        </p>
+
+        <h2>Wanneer het klaar moet zijn</h2>
+        <p>
+          In week 88 krijgt de werknemer van UWV een brief over de WIA-aanvraag. Daarna heeft hij 6 weken; de
+          uiterste datum staat in de brief. Het verslag moet dan compleet en ondertekend bij hem liggen. Reken met
+          de <a href="/termijnen-berekenen/">termijnencalculator</a> uit op welke datums dat voor jouw dossier valt.
+        </p>
+        <p>
+          Laat het verslag daarom ruim vóór week 88 nakijken. Dan is er nog tijd om een stuk aan te vullen of een
+          handtekening te halen.
+        </p>
+
+        <h2>Het verkorte re-integratieverslag</h2>
+        <p>Soms is een verkort verslag genoeg. Dat is een formulier dat de werkgever invult. Het is alleen nodig als:</p>
+        <ul>
+          <li>het dienstverband eindigt binnen 6 tot 10 weken na de eerste ziektedag, of</li>
+          <li>de bedrijfsarts verwachtte dat de werknemer binnen 3 maanden weer helemaal hersteld zou zijn, en er daardoor niets aan re-integratie is gedaan.</li>
+        </ul>
+        <p>De werknemer krijgt er een kopie van.</p>
+
+        <h2>Hoe UWV het verslag beoordeelt</h2>
+        <p>
+          UWV kijkt eerst of het verslag compleet is. Mist er een stuk of een handtekening, dan krijg je 5 werkdagen
+          om het aan te vullen. Lukt dat niet, dan volgt een{" "}
+          <a href="/administratieve-loonsanctie/">administratieve loonsanctie</a>: je betaalt het loon langer door,
+          tot het verslag in orde is.
+        </p>
+        <p>
+          Daarna kijkt UWV naar de inhoud. Vindt UWV dat er te weinig aan re-integratie is gedaan, dan betaal je het
+          loon tot een jaar langer door. In de beoordeling staat per onderdeel wat er ontbrak en wat je nog moet doen.
+        </p>
+
+        <h2>Wat ik nakijk</h2>
+        <ul>
+          <li><strong>Compleet.</strong> Zit elk onderdeel erin, met de bijstellingen en evaluaties die erbij horen?</li>
+          <li><strong>Datums en handtekeningen.</strong> Staat op elk stuk een datum, en hebben werkgever en werknemer getekend waar dat moet?</li>
+          <li><strong>Inhoud van de niet-medische stukken.</strong> Klopt het verloop, en is er op tijd bijgestuurd?</li>
+        </ul>
+        <p>
+          Je krijgt een lijst met wat ontbreekt of niet klopt, en wat je eraan kunt doen. Als je dat wilt, help ik
+          met de eindevaluatie en met het bijwerken van de stukken.
+        </p>
+
+        <h2>Wat ik niet doe</h2>
+        <ul>
+          <li>Ik zie geen medische stukken. Die blijven bij de bedrijfsarts.</li>
+          <li>Ik beloof geen uitkomst. Een controle verkleint het risico op een loonsanctie, maar het oordeel ligt bij UWV.</li>
+          <li>Ik help nooit werkgever en werknemer in hetzelfde dossier.</li>
+        </ul>
+
+        <h2>Wat het kost</h2>
+        <p>
+          De dossiercheck kost vanaf € 450 per dossier, excl. btw. Wil je dat ik ook help met de eindevaluatie en het
+          bijwerken van de stukken, dan kost dat vanaf € 950 per dossier, excl. btw. De prijs staat vooraf
+          vast. <a href="/#tarieven">Bekijk de tarieven</a>.
+        </p>
+      </>
+    ),
+  },
+  {
     slug: "eindevaluatie",
     kort: "Eindevaluatie",
     seoTitel: "Eindevaluatie: het laatste stuk vóór de WIA-aanvraag",
@@ -499,7 +607,7 @@ export function Artikel({ artikel }) {
             <p className="lead">{artikel.lead}</p>
             <p className="artikel-meta">
               Door <a href="/#contact">Chris Schepers</a>, arbeidsdeskundige i.o. Bijgewerkt op{" "}
-              <time dateTime={BIJGEWERKT.iso}>{BIJGEWERKT.tekst}</time>.
+              <time dateTime={(artikel.bijgewerkt || BIJGEWERKT).iso}>{(artikel.bijgewerkt || BIJGEWERKT).tekst}</time>.
             </p>
           </header>
           <div className="container artikel-tekst">{artikel.inhoud}</div>
