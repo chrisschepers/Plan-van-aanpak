@@ -23,6 +23,7 @@
   var ARTIKEL_LINKS = [
     { href: "/termijnen-berekenen/", kort: "Termijnen berekenen" },
     { href: "/wet-poortwachter/", kort: "Wet poortwachter: de stappen" },
+    { href: "/re-integratieverslag-controleren/", kort: "Re-integratieverslag controleren" },
     { href: "/plan-van-aanpak/", kort: "Plan van aanpak" },
     { href: "/eerstejaarsevaluatie/", kort: "Eerstejaarsevaluatie" },
     { href: "/eindevaluatie/", kort: "Eindevaluatie" },

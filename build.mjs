@@ -100,6 +100,7 @@ for (const a of s.ARTIKELEN) {
     app: false,
   }));
   paginas.push(`/${a.slug}/`);
+  if (a.bijgewerkt) datums[`/${a.slug}/`] = a.bijgewerkt.iso;
 }
 
 // Termijnen berekenen: vooraf gerenderd, het rekenblok wordt overgenomen door termijnen.js.

@@ -118,5 +118,12 @@ check("startpagina linkt naar de uitlegpagina's", ARTIKEL_SLUGS.every((s) => ind
   check("voet linkt naar de privacypagina", readFileSync("index.html", "utf8").includes('href="/privacyverklaring/"'));
 }
 
+// Pagina over het laten controleren van het re-integratieverslag
+{
+  const riv = readFileSync("re-integratieverslag-controleren/index.html", "utf8");
+  check("riv-pagina: h1, eigen datum en bronnen", riv.includes("<h1>Re-integratieverslag laten controleren</h1>") && riv.includes('dateTime="2026-12-04"') && riv.includes("uwv.nl/nl/ziek/re-integratie/verslag"));
+  check("riv-pagina staat in de sitemap en in de voet", readFileSync("sitemap.xml", "utf8").includes("/re-integratieverslag-controleren/") && readFileSync("index.html", "utf8").includes('href="/re-integratieverslag-controleren/"'));
+}
+
 console.log(failures === 0 ? "\nAlle checks geslaagd." : `\n${failures} check(s) gefaald.`);
 process.exit(failures === 0 ? 0 : 1);
